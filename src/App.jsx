@@ -1,4 +1,5 @@
 import './App.css';
+import { FormularioDeEvento } from './components/FormularioDeEvento';
 
 function App() {
   return (
@@ -10,6 +11,7 @@ function App() {
       <section>
         <img src='/banner.png' alt='' />
       </section>
+      <FormularioDeEvento />
     </main>
   );
 }
