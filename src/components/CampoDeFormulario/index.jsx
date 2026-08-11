@@ -1,3 +1,4 @@
+import './campo-de-formulario.estilos.css';
 export function CampoDeFormulario({ children }) {
-  return <fieldset>{children}</fieldset>;
+  return <fieldset className='campo-form'>{children}</fieldset>;
 }

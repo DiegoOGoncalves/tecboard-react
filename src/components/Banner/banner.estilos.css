@@ -1,0 +1,8 @@
+.banner {
+  background: linear-gradient(90deg, #17dcb3 0%, #0d5a54 100%);
+  display: flex;
+  justify-content: center;
+}
+.banner img {
+  max-width: 100%;
+}

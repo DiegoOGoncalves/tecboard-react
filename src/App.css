@@ -7,11 +7,13 @@ header {
   display: flex;
   justify-content: center;
 }
-section {
-  background: linear-gradient(90deg, #17dcb3 0%, #0d5a54 100%);
-  display: flex;
-  justify-content: center;
+.container {
+  width: 1000px;
+  max-width: 90%;
+  margin: 0 auto;
 }
-section img {
-  max-width: 100%;
+.eventos {
+  display: flex;
+  gap: 24px;
+  flex-wrap: nowrap;
 }
