@@ -1,5 +1,7 @@
+import { useState } from 'react';
 import './App.css';
 import { Banner } from './components/Banner';
+import { CardEvento } from './components/CardEvento';
 import { FormularioDeEvento } from './components/FormularioDeEvento';
 import { Tema } from './components/Tema';
 
@@ -31,6 +33,23 @@ function App() {
     },
   ];
 
+  const [eventos, setEventos] = useState([
+    {
+      capa: 'https://raw.githubusercontent.com/viniciosneves/tecboard-assets/refs/heads/main/imagem_1.png', //Imagem_1.png elas vão até o 15 para testar cadastros de eventos
+      tema: temas[0],
+      data: new Date(),
+      titulo: 'Mulheres no Front',
+    },
+  ]);
+
+  function adicionarEvento(evento) {
+    /*  eventos.push(evento);
+    console.log('Evento adicionado', evento); */
+    setEventos([...eventos, evento]);
+  }
+  // rendericação condicional usando &&
+  temas.map;
+
   return (
     <main>
       <header>
@@ -38,9 +57,37 @@ function App() {
       </header>
 
       <Banner />
-      <FormularioDeEvento />
+      <FormularioDeEvento temas={temas} aoSubmeter={adicionarEvento} />
 
-      <section>
+      <section className='container'>
+        {temas.map(function (tema) {
+          if (
+            !eventos.some(function (evento) {
+              return evento.tema.id === tema.id;
+            })
+          ) {
+            return null;
+          }
+
+          return (
+            <section key={tema.id}>
+              <Tema tema={tema} />
+              <div className='eventos'>
+                {eventos
+                  .filter(function (evento) {
+                    return evento.tema.id === tema.id;
+                  })
+                  .map(function (evento, index) {
+                    return <CardEvento evento={evento} key={index} />;
+                  })}
+              </div>
+            </section>
+          );
+        })}
+        ;
+      </section>
+
+      {/* <section>
         <Tema tema={temas[0]}></Tema>
       </section>
 
@@ -62,7 +109,7 @@ function App() {
 
       <section>
         <Tema tema={temas[5]}></Tema>
-      </section>
+      </section> */}
     </main>
   );
 }
